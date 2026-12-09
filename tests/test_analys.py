@@ -39,3 +39,10 @@ def test_average_grade_ignores_other_subjects():
         {"student_id": 2, "subject_id": 20, "value": 5, "date": "2024-09-03"},
     ]
     assert average_grade(grades, 20) == pytest.approx(5.0)
+
+
+def test_average_grade_single_value():
+    grades = [
+        {"student_id": 1, "subject_id": 10, "value": 5, "date": "2024-09-01"},
+    ]
+    assert average_grade(grades, 10) == 5.0
